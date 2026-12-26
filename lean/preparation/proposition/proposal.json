@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "2^j - 1",
+      "id": "right",
+      "lean_fragment": "let r : ℕ := 2 ^ j - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^k - 1",
+      "id": "left",
+      "lean_fragment": "(2 ^ k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the concatenation of 2^k - 1 and 2^j - 1",
+      "id": "join",
+      "lean_fragment": "(2 ^ k - 1) * 10 ^ (Nat.digits 10 r).length + r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is prime",
+      "id": "prime",
+      "lean_fragment": "(israelConcat k j).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all rows",
+      "id": "fixed",
+      "lean_fragment": "∀ k : ℕ, 0 < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have infinitely many terms",
+      "id": "unbounded",
+      "lean_fragment": "∀ B : ℕ, ∃ j : ℕ, B < j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b2db59e0799458f7b69cd26c8f00b64f4b6f483",
+  "reading": {
+    "en": {
+      "contribution": "The left exponent may be any positive integer. For each such choice a prime must occur beyond every bound on the right exponent.",
+      "credit": "In November 2024 Robert Israel conjectured in OEIS A378288 that every row contains infinitely many right exponents.",
+      "motivation": "Keep seven on the left. Appending 1, 3, 127 or 1023 gives a prime in each case. How far can the right exponent go for this prefix or for any other Mersenne prefix?",
+      "statement": "For $t\\ge1$ let $M_t=2^t-1$ and let $d_t$ count its decimal digits. For positive integers $k,j$ put $C(k,j)=M_k\\,10^{d_j}+M_j$. Neither $M_k$ nor $M_j$ needs to be prime.\n\nFor every fixed positive integer $k$, are there infinitely many positive integers $j$ for which $C(k,j)$ is prime?",
+      "title": "Prime concatenations with a fixed left Mersenne number"
+    },
+    "zh": {
+      "contribution": "左侧指数可以是任意正整数。每固定一个左侧指数，都要能在右侧指数超过任给上界后再次拼出素数。",
+      "credit": "Robert Israel 于 2024 年 11 月在 OEIS A378288 中猜想，每一行都含有无穷多个右侧指数。",
+      "motivation": "固定左边的 7，右边接上 1、3、127 或 1023，所得的数都是素数。对这个前缀或任何其他梅森数前缀，右侧的指数能有多大？",
+      "statement": "对正整数 $t$，记 $M_t=2^t-1$，用 $d_t$ 表示 $M_t$ 的十进制位数。对正整数 $k,j$，令 $C(k,j)=M_k\\,10^{d_j}+M_j$。这里不要求 $M_k$ 或 $M_j$ 本身是素数。\n\n对每个固定的正整数 $k$，是否都有无穷多个正整数 $j$ 使得 $C(k,j)$ 为素数？",
+      "title": "固定左侧梅森数的素数拼接"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-174508-5674-IsraelMersennePrimeRows",
+  "review_scope": {
+    "boundary_cases": "Row one is included. Every row index is allowed, including multiples of four. A strict lower bound of zero forces the variable exponent to be positive.",
+    "correspondence": {
+      "conclusion": "Each fixed positive left exponent admits unbounded positive right exponents giving primes.",
+      "correspondence": "An infinite set of positive integers has an element above every natural bound, and conversely. The set here consists of right exponents for one fixed row.",
+      "definitions": "Both exponents are positive natural numbers. The bound is a natural number including zero. The natural number subtraction is exact for these powers of two. The length counts the digits of the positive right block in base ten.",
+      "hypotheses": "For each positive integer $t$ put $M_t=2^t-1$. Write $M_j$ immediately after $M_k$ in decimal without leading zeros. The exponents $k,j$ are positive integers. Neither block is required to be prime.",
+      "reviewer": "site-review-CgEcN0VNqVU0rXeKjydtFPNCmEIOI-pb6LNIS1R_ICw",
+      "scope": "Row one is included. Every row index is allowed, including multiples of four. A strict lower bound of zero forces the variable exponent to be positive.",
+      "source_statement": "For $t\\ge1$ let $M_t=2^t-1$ and let $d_t$ count its decimal digits. For positive integers $k,j$ put $C(k,j)=M_k\\,10^{d_j}+M_j$. Neither $M_k$ nor $M_j$ needs to be prime.\n\nFor every fixed positive integer $k$, are there infinitely many positive integers $j$ for which $C(k,j)$ is prime?"
+    },
+    "dependencies": "Natural number arithmetic, decimal digits, order and primality.",
+    "domains": "Both exponents are positive natural numbers. The bound is a natural number including zero. The natural number subtraction is exact for these powers of two. The length counts the digits of the positive right block in base ten.",
+    "nonvacuity": "The left exponent three and right exponent ten give the prime 71023. Both exponents are positive and four does not divide ten.",
+    "preparer": "site-publication-1b2db59e0799458f7b69cd26c8f00b64f4b6f483",
+    "reviewer": "site-review-CgEcN0VNqVU0rXeKjydtFPNCmEIOI-pb6LNIS1R_ICw",
+    "source_sha256": "08269dffbb0065f290b2655f49e879fd7433c30fc8127f8b647458f2556988ae",
+    "target_digest": "f2b603728a6806314a0fa904c8c17ceaad9fba9705e3c661d9994fce35703195"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Israel"
+    ],
+    "locator": "Robert Israel, OEIS A378288, revision twenty-four, lines five through eight, first clause of the conjecture on line eight, infinitely many entries in each row.",
+    "path": "README.md",
+    "prior_credit": "In November 2024 Robert Israel conjectured in OEIS A378288 that every row contains infinitely many right exponents.",
+    "revision": "1b2db59e0799458f7b69cd26c8f00b64f4b6f483",
+    "sha256": "08269dffbb0065f290b2655f49e879fd7433c30fc8127f8b647458f2556988ae"
+  },
+  "source_digest": "08269dffbb0065f290b2655f49e879fd7433c30fc8127f8b647458f2556988ae",
+  "sources": {
+    "README.md": {
+      "sha256": "08269dffbb0065f290b2655f49e879fd7433c30fc8127f8b647458f2556988ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Nat.Prime.Defs\n\ndef israelConcat (k j : ℕ) : ℕ :=\n  let r : ℕ := 2 ^ j - 1\n  (2 ^ k - 1) * 10 ^ (Nat.digits 10 r).length + r\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k → ∀ B : ℕ, ∃ j : ℕ, B < j ∧ (israelConcat k j).Prime\n",
+    "state": "preparing",
+    "target_digest": "f2b603728a6806314a0fa904c8c17ceaad9fba9705e3c661d9994fce35703195"
+  },
+  "target_id": "proposition"
+}

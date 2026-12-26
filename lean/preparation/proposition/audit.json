@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j equal to one the block is one and has a single decimal digit.",
+      "clause": "right",
+      "conclusion": "The right block supplies both the suffix and the number of decimal places.",
+      "definitions": "The right block is the natural number two raised to j, minus one.",
+      "dependencies": "Natural powers and subtraction define the block, without any primality premise.",
+      "hypotheses": "Since j is positive, subtraction is exact and the block is nonzero.",
+      "nonvacuity": "At j equal to ten the right block is 1023 and contributes four digits.",
+      "quantifiers": "The right exponent j is positive, whether fixed first or chosen after a bound.",
+      "scope_and_credit": "Israel uses this block in the row rule on line five of A378288.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to one the left block is one, allowed by the row definition.",
+      "clause": "left",
+      "conclusion": "This block is shifted by the number of digits in the right block.",
+      "definitions": "The left block is the natural number two raised to k, minus one.",
+      "dependencies": "Natural powers and subtraction suffice for the left block definition.",
+      "hypotheses": "The domain excludes k equal to zero and the left block is then positive.",
+      "nonvacuity": "At k equal to three the left block is seven and can prefix 1023.",
+      "quantifiers": "The left exponent k is positive on the source domain in either clause.",
+      "scope_and_credit": "Israel makes this the first block in the row rule on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right block one causes a shift of one digit, even when the left block is also one.",
+      "clause": "join",
+      "conclusion": "The numeral consists of the left block immediately followed by the right block.",
+      "definitions": "Multiply the left block by ten raised to the digit count of the right block, then add the latter.",
+      "dependencies": "Nat.digits at base ten counts the places of a positive natural number.",
+      "hypotheses": "Each power difference is positive and the decimal representations use no leading zeros.",
+      "nonvacuity": "When the blocks are seven and 1023, this definition yields 71023.",
+      "quantifiers": "Both indices range over positive naturals in the source row predicate.",
+      "scope_and_credit": "The ordered concatenation is specified in Israel’s line five, with the same operation in the fixed pyaf definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest possible blocks are one and one, whose concatenation is the prime eleven.",
+      "clause": "prime",
+      "conclusion": "Exactly the successful primality tests give row membership in the source.",
+      "definitions": "Nat.Prime is applied to the single natural number produced by the ordered operation.",
+      "dependencies": "Mathlib supplies Nat.Prime. The tests are on the numeral after appending.",
+      "hypotheses": "Neither block is assumed prime, and positivity of each index suffices to form the numeral.",
+      "nonvacuity": "The verified 71023 witnesses success with a composite right block.",
+      "quantifiers": "Primality is tested on the concatenation for each pair of positive exponents.",
+      "scope_and_credit": "Israel makes primality the membership rule and gives a concrete test at line nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Left exponent four is in scope for rows.",
+      "clause": "fixed",
+      "conclusion": "Each eligible fixed value must admit arbitrarily large choices of the right exponent j.",
+      "definitions": "The left exponent k specifies the decimal block held constant throughout the question.",
+      "dependencies": "The statement uses positive natural exponents and the row membership predicate.",
+      "hypotheses": "Every positive left exponent is in scope. Membership still uses the same ordered pair.",
+      "nonvacuity": "The fixed exponent one gives a valid instance of the outer quantifier.",
+      "quantifiers": "The outer universal quantifier is over the left exponent k, before introducing a bound.",
+      "scope_and_credit": "Israel fixes the left exponent k in the selected clause on line eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict inequality at bound zero requires the chosen exponent to be at least one.",
+      "clause": "unbounded",
+      "conclusion": "For each fixed admissible exponent the witnesses give infinitely many distinct prime entries.",
+      "definitions": "A subset of positive natural numbers is infinite if and only if it is unbounded.",
+      "dependencies": "A bounded set of naturals is finite, and every finite natural set has an upper bound.",
+      "hypotheses": "Every positive left exponent is in scope. A natural lower bound and strict inequality enforce positivity of the witness.",
+      "nonvacuity": "The prime eleven supplies a witness for bound zero when the fixed exponent is one.",
+      "quantifiers": "For every natural bound, the existential quantifier chooses a right exponent j above it.",
+      "scope_and_credit": "Infinitely many terms in the selected clause on line eight refers to choices of the right exponent j.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78ec951f64080cbf930def32f97f004b0022b32c03dd6586c8bc601f01fb946b",
+  "repository": "lean4human/L4H-20261226-174508-5674-IsraelMersennePrimeRows",
+  "reviewer_operation": "site-review-CgEcN0VNqVU0rXeKjydtFPNCmEIOI-pb6LNIS1R_ICw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Line five fixes the ordered decimal concatenation and prime membership. Line eight fixes the left exponent k, then asks for infinitely many values of the right exponent j. Every positive left exponent is in scope. Strict inequality for all natural bounds exactly translates infinitude and ensures every witness exponent is positive.",
+  "source_digest": "08269dffbb0065f290b2655f49e879fd7433c30fc8127f8b647458f2556988ae",
+  "target_id": "proposition"
+}
