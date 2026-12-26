@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f2b603728a6806314a0fa904c8c17ceaad9fba9705e3c661d9994fce35703195",
-      "source": {
-        "revision": "1b2db59e0799458f7b69cd26c8f00b64f4b6f483",
-        "path": "README.md",
-        "sha256": "08269dffbb0065f290b2655f49e879fd7433c30fc8127f8b647458f2556988ae",
-        "authors": [
-          "Robert Israel"
-        ],
-        "locator": "Robert Israel, OEIS A378288, revision twenty-four, lines five through eight, first clause of the conjecture on line eight, infinitely many entries in each row.",
-        "prior_credit": "In November 2024 Robert Israel conjectured in OEIS A378288 that every row contains infinitely many right exponents."
-      },
       "reading": {
         "en": {
           "statement": "For $t\\ge1$ let $M_t=2^t-1$ and let $d_t$ count its decimal digits. For positive integers $k,j$ put $C(k,j)=M_k\\,10^{d_j}+M_j$. Neither $M_k$ nor $M_j$ needs to be prime.\n\nFor every fixed positive integer $k$, are there infinitely many positive integers $j$ for which $C(k,j)$ is prime?",
@@ -35,7 +23,43 @@
           "title": "固定左侧梅森数的素数拼接",
           "value": "左侧指数可以是任意正整数。每固定一个左侧指数，都要能在右侧指数超过任给上界后再次拼出素数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Row one is included. Every row index is allowed, including multiples of four. A strict lower bound of zero forces the variable exponent to be positive.",
+        "correspondence": {
+          "conclusion": "Each fixed positive left exponent admits unbounded positive right exponents giving primes.",
+          "correspondence": "An infinite set of positive integers has an element above every natural bound, and conversely. The set here consists of right exponents for one fixed row.",
+          "definitions": "Both exponents are positive natural numbers. The bound is a natural number including zero. The natural number subtraction is exact for these powers of two. The length counts the digits of the positive right block in base ten.",
+          "hypotheses": "For each positive integer $t$ put $M_t=2^t-1$. Write $M_j$ immediately after $M_k$ in decimal without leading zeros. The exponents $k,j$ are positive integers. Neither block is required to be prime.",
+          "reviewer": "site-review-CgEcN0VNqVU0rXeKjydtFPNCmEIOI-pb6LNIS1R_ICw",
+          "scope": "Row one is included. Every row index is allowed, including multiples of four. A strict lower bound of zero forces the variable exponent to be positive.",
+          "source_statement": "For $t\\ge1$ let $M_t=2^t-1$ and let $d_t$ count its decimal digits. For positive integers $k,j$ put $C(k,j)=M_k\\,10^{d_j}+M_j$. Neither $M_k$ nor $M_j$ needs to be prime.\n\nFor every fixed positive integer $k$, are there infinitely many positive integers $j$ for which $C(k,j)$ is prime?"
+        },
+        "dependencies": "Natural number arithmetic, decimal digits, order and primality.",
+        "domains": "Both exponents are positive natural numbers. The bound is a natural number including zero. The natural number subtraction is exact for these powers of two. The length counts the digits of the positive right block in base ten.",
+        "evidence": {
+          "audit_sha256": "b1a95b59a34c0eb5db5e7c4e7371f7e07ed3b27ec2ae2c29cf5c46c290a2e31a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78ec951f64080cbf930def32f97f004b0022b32c03dd6586c8bc601f01fb946b"
+        },
+        "nonvacuity": "The left exponent three and right exponent ten give the prime 71023. Both exponents are positive and four does not divide ten.",
+        "preparer": "site-publication-1b2db59e0799458f7b69cd26c8f00b64f4b6f483",
+        "reviewer": "site-review-CgEcN0VNqVU0rXeKjydtFPNCmEIOI-pb6LNIS1R_ICw",
+        "source_sha256": "08269dffbb0065f290b2655f49e879fd7433c30fc8127f8b647458f2556988ae",
+        "target_digest": "f2b603728a6806314a0fa904c8c17ceaad9fba9705e3c661d9994fce35703195"
+      },
+      "source": {
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel, OEIS A378288, revision twenty-four, lines five through eight, first clause of the conjecture on line eight, infinitely many entries in each row.",
+        "path": "README.md",
+        "prior_credit": "In November 2024 Robert Israel conjectured in OEIS A378288 that every row contains infinitely many right exponents.",
+        "revision": "1b2db59e0799458f7b69cd26c8f00b64f4b6f483",
+        "sha256": "08269dffbb0065f290b2655f49e879fd7433c30fc8127f8b647458f2556988ae"
+      },
+      "state": "ready",
+      "target_digest": "f2b603728a6806314a0fa904c8c17ceaad9fba9705e3c661d9994fce35703195"
     }
   }
 }
